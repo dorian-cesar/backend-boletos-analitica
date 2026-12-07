@@ -60,6 +60,7 @@ const TicketEvent = sequelize.define(
     descuento: DataTypes.INTEGER,
     monto_final: DataTypes.INTEGER,
     cargo_por_servicio: DataTypes.INTEGER,
+    remarcaje: DataTypes.INTEGER,
     empresa_convenio: DataTypes.STRING(100),
     convenio: DataTypes.STRING(100),
 
@@ -70,6 +71,8 @@ const TicketEvent = sequelize.define(
     payment_token: DataTypes.STRING(100),
     payment_hash: DataTypes.STRING(100),
     origen_transaccion: DataTypes.STRING(50),
+    totem_id: DataTypes.STRING(50),
+    site: DataTypes.STRING(150),
     tipo_pago: DataTypes.STRING(50),
     codigoAutorizacion: DataTypes.STRING(20),
 
