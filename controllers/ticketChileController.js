@@ -16,7 +16,7 @@ exports.getOne = async (req, res) => {
 
 exports.getByTicketNumber = async (req, res) => {
   try {
-    const ticket = await TicketEventChile.findOne({ where: { ticket_number: req.params.ticket_number } });
+    const ticket = await TicketEventChile.findOne({ where: { numero_boleto: req.params.ticket_number } });
     ticket ? res.json(ticket) : res.status(404).json({ error: "Ticket no encontrado" });
   } catch (error) { res.status(500).json({ error: error.message }); }
 };
