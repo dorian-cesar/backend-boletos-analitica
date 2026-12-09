@@ -11,11 +11,11 @@ const TicketEventChile = sequelize.define(
     },
     // 🧾 Identificación
     ticket_number: {
-      type: DataTypes.STRING(20),
+      type: DataTypes.STRING(50),
       unique: "unique_ticket_chile",
     },
-    connection_id: DataTypes.STRING(20),
-    id_pos: DataTypes.STRING(20),
+    connection_id: DataTypes.STRING(50),
+    id_pos: DataTypes.STRING(50),
     totem_id: DataTypes.STRING(50),
     site: DataTypes.STRING(150),
 
@@ -35,14 +35,14 @@ const TicketEventChile = sequelize.define(
 
     // 🪑 Asiento
     seat_number: DataTypes.STRING(10),
-    seat_type: DataTypes.STRING(20),
+    seat_type: DataTypes.STRING(50),
     seat_status: DataTypes.STRING(20),
     quality_code: DataTypes.STRING(10),
 
     // 🚌 Viaje
-    trip_id: DataTypes.STRING(20),
-    origin_id: DataTypes.STRING(10),
-    destination_id: DataTypes.STRING(10),
+    trip_id: DataTypes.STRING(50),
+    origin_id: DataTypes.STRING(50),
+    destination_id: DataTypes.STRING(50),
     origin_title: DataTypes.STRING(150),
     destination_title: DataTypes.STRING(150),
 
@@ -64,16 +64,21 @@ const TicketEventChile = sequelize.define(
     remarcaje: DataTypes.INTEGER,
     empresa_convenio: DataTypes.STRING(100),
     convenio: DataTypes.STRING(100),
+    convenio_nombre: DataTypes.STRING(100),
+    codigo_descuento: DataTypes.STRING(50),
 
     // 💳 Pago
-    payment_status: DataTypes.ENUM("pending", "completed", "failed"),
+    payment_status: DataTypes.STRING(20),
     payment_amount: DataTypes.DECIMAL(10, 2),
     payment_paid: DataTypes.BOOLEAN,
     payment_token: DataTypes.STRING(100),
     payment_hash: DataTypes.STRING(100),
     origen_transaccion: DataTypes.STRING(50),
     tipo_pago: DataTypes.STRING(50),
-    codigoAutorizacion: DataTypes.STRING(20),
+    codigoAutorizacion: DataTypes.STRING(50),
+    is_round_trip: DataTypes.BOOLEAN,
+    return_ticket_number: DataTypes.STRING(50),
+    is_simulation: DataTypes.BOOLEAN,
 
     // 🧠 Metadata
     created_at: {
@@ -84,13 +89,6 @@ const TicketEventChile = sequelize.define(
   {
     tableName: "ticket_events_chile",
     timestamps: false,
-    indexes: [
-      {
-        name: "unique_seat_trip_chile",
-        unique: true,
-        fields: ["trip_id", "seat_number"],
-      },
-    ],
   }
 );
 
