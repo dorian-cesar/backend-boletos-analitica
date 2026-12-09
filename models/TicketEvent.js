@@ -52,6 +52,7 @@ const TicketEvent = sequelize.define(
     bus_type: DataTypes.STRING(50),
     company: DataTypes.STRING(50),
     empresa_transporte: DataTypes.STRING(50),
+    agencia_delta: DataTypes.STRING(10),
 
     // 💰 Precios y Descuentos
     seat_price: DataTypes.INTEGER,
@@ -59,7 +60,6 @@ const TicketEvent = sequelize.define(
     descuento: DataTypes.INTEGER,
     monto_final: DataTypes.INTEGER,
     cargo_por_servicio: DataTypes.INTEGER,
-    remarcaje: DataTypes.INTEGER,
     empresa_convenio: DataTypes.STRING(100),
     convenio: DataTypes.STRING(100),
 
@@ -70,10 +70,13 @@ const TicketEvent = sequelize.define(
     payment_token: DataTypes.STRING(100),
     payment_hash: DataTypes.STRING(100),
     origen_transaccion: DataTypes.STRING(50),
-    totem_id: DataTypes.STRING(50),
-    site: DataTypes.STRING(150),
     tipo_pago: DataTypes.STRING(50),
     codigoAutorizacion: DataTypes.STRING(20),
+
+    // 📑 Facturación
+    numero_factura: DataTypes.STRING(50),
+    cdc: DataTypes.STRING(100),
+    timbrado: DataTypes.STRING(50),
 
     // 🧠 Metadata
     created_at: {
@@ -82,7 +85,7 @@ const TicketEvent = sequelize.define(
     },
   },
   {
-    tableName: process.env.TICKET_EVENTS_TABLE || "ticket_events_chile",
+    tableName: "ticket_events",
     timestamps: false,
     indexes: [
       {

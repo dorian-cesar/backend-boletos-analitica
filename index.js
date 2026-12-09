@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const sequelize = require('./config/db');
 const ticketRoutes = require('./routes/ticketRoutes');
+const ticketChileRoutes = require('./routes/ticketChileRoutes');
 const authRoutes = require('./routes/authRoutes');
 
 const app = express();
@@ -20,6 +21,7 @@ app.get('/', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/tickets', ticketRoutes);
+app.use('/api/tickets-chile', ticketChileRoutes);
 
 // Probar conexión y sincronizar
 sequelize.sync({ alter: true })
