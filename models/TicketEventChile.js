@@ -25,7 +25,6 @@ const TicketEventChile = sequelize.define(
     rut_documento: DataTypes.STRING(50),
     tipo_documento: DataTypes.STRING(50),
     correo: DataTypes.STRING(150),
-    telefono: DataTypes.STRING(50),
 
     // Asiento y Viaje
     numero_asiento: DataTypes.STRING(10),
