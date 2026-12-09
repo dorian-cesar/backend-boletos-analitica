@@ -48,7 +48,7 @@ const TicketEventChile = sequelize.define(
     tipo_descuento: DataTypes.STRING(30),
     descuento_convenio: DataTypes.STRING(50),
     nombre_convenio: DataTypes.STRING(100),
-    codigo_convenio: DataTypes.STRING(50),
+    rut_o_codigo: DataTypes.STRING(50),
     monto_final: DataTypes.INTEGER,
     total_reserva: DataTypes.INTEGER,
 
