@@ -10,10 +10,7 @@ const TicketEventChile = sequelize.define(
       primaryKey: true,
     },
     // Identificación y Tótem
-    numero_boleto: {
-      type: DataTypes.STRING(50),
-      unique: "unique_numero_boleto_chile",
-    },
+    numero_boleto: DataTypes.STRING(50),
     codigo_reserva: DataTypes.STRING(50),
     id_totem: DataTypes.STRING(50),
     ubicacion_totem: DataTypes.STRING(150),
